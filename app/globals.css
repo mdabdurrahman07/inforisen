@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Brand tokens (names map to the Figma variables)
+------------------------------------------------------------------- */
+@theme {
+  --color-page: #000000; /* Public-Page-BG-Dark */
+  --color-surface: #231f20; /* Primary-Black */
+  --color-brand: #ff8a3d; /* Primary-Color-Dark */
+  --color-brand-deep: #fe6511; /* Light-Title-color, gradient end */
+  --color-brand-border: #8f542e; /* Border-Color */
+  --color-ink-strong: #f7f2f2; /* Dark-White */
+  --color-ink-body: #d2d2d2; /* Dark-Body-text */
+  --color-cream: #fdf5a6; /* hero secondary button border */
+  --color-light-primary: #388379; /* Primary/Light (light theme, unused yet) */
+
+  --radius-tag: 0.5rem; /* 8px  */
+  --radius-card: 1.25rem; /* 20px */
+
+  /* 1400px content + 2 x 32px side padding */
+  --container-page: 91.5rem;
+
+  --background-image-brand-gradient: linear-gradient(
+    180deg,
+    #ff8a3d 0%,
+    #fe6511 100%
+  );
+
+  --shadow-brand-button:
+    0 24.721px 16.129px rgba(255, 138, 61, 0.2),
+    0 4px 2px rgba(255, 138, 61, 0.16), inset 0 1px 16px #ffeddb,
+    inset 0 1px 4px #ffeddb;
+}
+
+/* ------------------------------------------------------------------
+   Fonts + shadcn semantic colors → Tailwind utilities
+------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* TODO: section headings look monospaced in Figma; confirm the exact font */
+  --font-heading: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-poetsen), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Light theme: stub only, finish when light frames exist */
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #231f20;
+  --card: #ffffff;
+  --card-foreground: #231f20;
+  --popover: #ffffff;
+  --popover-foreground: #231f20;
+  --primary: #388379;
+  --primary-foreground: #ffffff;
+  --secondary: #f7f2f2;
+  --secondary-foreground: #231f20;
+  --muted: #f7f2f2;
+  --muted-foreground: #5c5658;
+  --accent: #f7f2f2;
+  --accent-foreground: #231f20;
+  --destructive: #dc2626;
+  --border: #e5dfe0;
+  --input: #e5dfe0;
+  --ring: #388379;
+}
+
+/* Dark theme: the design as shown in Figma (this is the active one) */
+.dark {
+  --background: #000000;
+  --foreground: #f7f2f2;
+  --card: #231f20;
+  --card-foreground: #f7f2f2;
+  --popover: #231f20;
+  --popover-foreground: #f7f2f2;
+  --primary: #ff8a3d;
+  --primary-foreground: #f7f2f2;
+  --secondary: #231f20;
+  --secondary-foreground: #f7f2f2;
+  --muted: #231f20;
+  --muted-foreground: #d2d2d2;
+  --accent: #2b2019;
+  --accent-foreground: #ff8a3d;
+  --destructive: #ef4444;
+  --border: #8f542e;
+  --input: #8f542e;
+  --ring: #ff8a3d;
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+------------------------------------------------------------------- */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Noise overlay used on every orange/outline button in the design */
+@utility btn-texture {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url("/images/textures/button-noise.png");
+    background-size: 307px 307px;
+    background-position: top left;
+    mix-blend-mode: plus-lighter;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #000;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

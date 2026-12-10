@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils";
-import { Sparkles } from "@/components/shared/sparkles";
 import { SectionTag } from "@/components/shared/section-tag";
+import { Sparkles } from "@/components/shared/sparkles";
+import { cn } from "@/lib/utils";
 
 export function Highlight({ children }: { children: React.ReactNode }) {
   return <span className="text-brand">{children}</span>;
@@ -12,6 +12,7 @@ type SectionHeadingProps = {
   description?: React.ReactNode;
   align?: "center" | "left";
   as?: "h1" | "h2" | "h3";
+  titleId?: string;
   className?: string;
   titleClassName?: string;
   descriptionClassName?: string;
@@ -23,6 +24,7 @@ export function SectionHeading({
   description,
   align = "center",
   as: Heading = "h2",
+  titleId,
   className,
   titleClassName,
   descriptionClassName,
@@ -32,19 +34,27 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4",
-        centered ? "mx-auto max-w-[885px] items-center text-center" : "items-start text-left",
+        "flex flex-col gap-2",
+        centered
+          ? "mx-auto max-w-[885px] items-center text-center"
+          : "items-start text-left",
         className,
       )}
     >
-      <div className={cn("flex flex-col gap-2", centered ? "items-center" : "items-start")}>
+      <div
+        className={cn(
+          "flex flex-col gap-2",
+          centered ? "items-center" : "items-start",
+        )}
+      >
         <Sparkles />
         <SectionTag>{tag}</SectionTag>
       </div>
 
       <Heading
+        id={titleId}
         className={cn(
-          "font-heading text-2xl leading-tight text-ink-strong sm:text-3xl lg:text-[32px]",
+          "font-heading text-2xl leading-[1.4] text-ink-strong sm:text-[28px]",
           titleClassName,
         )}
       >
@@ -54,7 +64,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            "text-sm leading-relaxed text-ink-body sm:text-base",
+            "mt-2 max-w-[800px] text-sm leading-normal text-ink-body",
             descriptionClassName,
           )}
         >

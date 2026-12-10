@@ -20,9 +20,14 @@ export function Sparkles({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn("flex items-center gap-1.5 text-ink-strong", className)}
+      className={cn(
+        "flex h-[30px] items-center gap-0.5 text-ink-strong",
+        className,
+      )}
     >
       <SparkleStar className="size-2.5" />
+      <SparkleStar className="size-5" />
+      <SparkleStar className="size-7.5" />
       <SparkleStar className="size-5" />
       <SparkleStar className="size-2.5" />
     </div>

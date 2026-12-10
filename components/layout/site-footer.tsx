@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { Mail, MapPin } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
@@ -10,8 +11,14 @@ import {
   footerLegalLinks,
 } from "@/lib/constants/footer";
 
-export function SiteFooter() {
-  const year = new Date().getFullYear();
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter() {
+  const year = await getCurrentYear();
 
   return (
     <footer className="relative isolate overflow-hidden border-t border-white/10 bg-page">

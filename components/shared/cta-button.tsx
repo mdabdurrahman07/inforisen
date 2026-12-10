@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Lock } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 type CtaButtonProps = Omit<React.ComponentProps<typeof Link>, "children"> & {
   children: React.ReactNode;
@@ -23,12 +23,17 @@ export function CtaButton({
   ...linkProps
 }: CtaButtonProps) {
   return (
-    <Button variant={variantMap[variant]} size="xl" className={className}>
-      <Link {...linkProps}>
-        {icon === "lock" && <Lock aria-hidden />}
-        {children}
-        {icon === "arrow" && <ArrowUpRight aria-hidden />}
-      </Link>
-    </Button>
+    <Link
+      {...linkProps}
+      className={buttonVariants({
+        variant: variantMap[variant],
+        size: "xl",
+        className,
+      })}
+    >
+      {icon === "lock" && <Lock aria-hidden />}
+      {children}
+      {icon === "arrow" && <ArrowUpRight aria-hidden />}
+    </Link>
   );
 }
